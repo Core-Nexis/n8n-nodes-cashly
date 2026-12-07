@@ -3,6 +3,14 @@
 All notable changes to `@corenexis/n8n-nodes-cashly` are listed here. Versions follow
 [semantic versioning](https://semver.org).
 
+## 0.4.0 - 2026-12-07
+
+- **Lend and Borrow**: new Update Entry and Delete Entry operations. Correct the amount, date and time, or note of one
+  repayment or added amount in a debt's history, or delete it with its transaction. The amount still owed follows. The
+  Entry ID is the `txn_id` from the debt's payments list. A repayment larger than what was owed before it is refused
+  with `400 amount_over_outstanding`, and an entry on a locked account with `409 entry_locked`.
+- Budget category limits in the descriptions follow the current plans (Always Free 5, Pro 20, Pro Plus 40).
+
 ## 0.3.0 - 2026-11-20
 
 - New **Transfer** resource: Create records money moved between your own accounts (bank, wallet, prepaid card,

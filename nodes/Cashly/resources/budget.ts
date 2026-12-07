@@ -63,7 +63,7 @@ export const budgetDescription: INodeProperties[] = [
 				placeholder: 'Add Category Limit',
 				default: {},
 				description:
-					'Monthly limit per expense category. A limit of 0 removes that category. The number of categories depends on the plan (Always Free 5, Pro 20, Pro Plus 50).',
+					'Monthly limit per expense category. A limit of 0 removes that category. The number of categories depends on the plan (Always Free 5, Pro 20, Pro Plus 40).',
 				options: [
 					{
 						displayName: 'Limit',

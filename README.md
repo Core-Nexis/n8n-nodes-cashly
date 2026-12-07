@@ -46,7 +46,7 @@ The node supports two ways to sign in. Choose one with the **Authentication** fi
 |---|---|
 | Transaction | Create, Delete, Get, Get Many, Get Totals, Update (amount, type, category, date, payment method and account). Get Many and Get Totals filter by period, type, category, payment method, account, source (Auto tracker, transfers, other) and search text |
 | Transfer | Create: money moved between your own accounts (bank, wallet, prepaid card, credit card or cash), with an optional fee and note |
-| Lend and Borrow | Create (with payment method and account), Add Amount, Record Payment, Settle, Unsettle, Update (including direction), Delete, Get, Get Many |
+| Lend and Borrow | Create (with payment method and account), Add Amount, Record Payment, Settle, Unsettle, Update (including direction), Update Entry, Delete Entry, Delete, Get, Get Many |
 | Bank Account, Credit Card, Debit Card, Wallet | Create, Delete, Get Many, Update. Bank accounts take the last 4 digits of the account number; debit cards are Debit or Prepaid (a prepaid card holds its own balance) |
 | EMI | Create, Delete, Get, Get Many, Get Payments, Record Payment, Update (including payment method and account) |
 | Subscription | Create, Delete, Get, Get Many, Get Payments, Record Payment, Update |
@@ -76,7 +76,7 @@ The node can also be used as a tool by n8n AI agents.
 **Limits.** Each plan caps transactions per billing period (`429 transaction_limit_exceeded`) and how many debts,
 EMIs and subscriptions can be active at the same time (`403 item_limit_reached`, with `resource`, `limit` and
 `active`). Settling a debt, closing an EMI or pausing a subscription frees a slot. Budget category limits are
-per plan too (Always Free 5, Pro 20, Pro Plus 50; `403 budget_category_limit`). **Profile > Get Usage** returns
+per plan too (Always Free 5, Pro 20, Pro Plus 40; `403 budget_category_limit`). **Profile > Get Usage** returns
 both, the active-item caps under `limits`. Turn on **Continue On Fail** for a workflow that should carry on when a
 limit is reached.
 

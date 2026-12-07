@@ -41,6 +41,17 @@ export const debtDescription: INodeProperties[] = [
 				routing: { request: { method: 'DELETE', url: '=/debts/{{$parameter.debtId}}' } },
 			},
 			{
+				name: 'Delete Entry',
+				value: 'deleteEntry',
+				action: 'Delete a debt history entry',
+				description:
+					"Delete one repayment or added amount from a debt's history with its transaction. The amount still owed goes back to what it was without it.",
+				routing: {
+					request: { method: 'DELETE', url: '=/debts/{{$parameter.debtId}}/entries/{{$parameter.entryId}}' },
+					output: { postReceive: single },
+				},
+			},
+			{
 				name: 'Get',
 				value: 'get',
 				action: 'Get a debt',
@@ -85,6 +96,17 @@ export const debtDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Update Entry',
+				value: 'updateEntry',
+				action: 'Update a debt history entry',
+				description:
+					"Correct the amount, date and time, or note of one repayment or added amount in a debt's history",
+				routing: {
+					request: { method: 'PATCH', url: '=/debts/{{$parameter.debtId}}/entries/{{$parameter.entryId}}' },
+					output: { postReceive: single },
+				},
+			},
+			{
 				name: 'Update',
 				value: 'update',
 				action: 'Update a debt',
@@ -102,9 +124,54 @@ export const debtDescription: INodeProperties[] = [
 		'Debt ID',
 		'debtId',
 		R,
-		['addAmount', 'delete', 'get', 'recordPayment', 'settle', 'unsettle', 'update'],
+		['addAmount', 'delete', 'deleteEntry', 'get', 'recordPayment', 'settle', 'unsettle', 'update', 'updateEntry'],
 		'The ID of the debt',
 	),
+	{
+		displayName: 'Entry ID',
+		name: 'entryId',
+		type: 'string',
+		required: true,
+		default: '',
+		description: "The entry's txn_id, from the payments list of Get (one debt) or Get Many",
+		displayOptions: show(['deleteEntry', 'updateEntry']),
+	},
+
+	// ---- updateEntry ----
+	{
+		displayName: 'Update Fields',
+		name: 'entryFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: show(['updateEntry']),
+		options: [
+			{
+				displayName: 'Amount',
+				name: 'amount',
+				type: 'number',
+				typeOptions: { minValue: 0.01, numberPrecision: 2 },
+				default: 0,
+				description: 'A repayment cannot be more than what was owed before it',
+				routing: { send: { type: 'body', property: 'amount' } },
+			},
+			{
+				displayName: 'Date and Time',
+				name: 'date',
+				type: 'dateTime',
+				default: '',
+				routing: { send: { type: 'body', property: 'date', value: '={{ new Date($value).toISOString() }}' } },
+			},
+			{
+				displayName: 'Note',
+				name: 'note',
+				type: 'string',
+				default: '',
+				description: 'Leave empty to clear the note',
+				routing: { send: { type: 'body', property: 'note', value: '={{ $value === "" ? null : $value }}' } },
+			},
+		],
+	},
 
 	// ---- create ----
 	{
