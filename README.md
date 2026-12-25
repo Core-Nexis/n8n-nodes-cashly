@@ -52,6 +52,7 @@ The node supports two ways to sign in. Choose one with the **Authentication** fi
 | Subscription | Create, Delete, Get, Get Many, Get Payments, Record Payment, Update |
 | Upcoming Bill | Get Many, Record Payment, Skip |
 | Budget | Get (plan, spending against it, days left, averages, fixed commitments), Update (total, category limits, warning level), Delete, Compare Months (two months side by side, optionally same days only) |
+| Wealth | Get Many, Get, Get Totals, Get History, Create, Update, Delete, Add Money (deposit, premium, buying more), Take Out, Record Income (dividend, interest, claim), Update Value, Renew, Close, Reopen, Skip Due Date, Undo Event, Find Coins |
 | Insight | Get Overview (currency, timezone, plan and limits, every account with its kind and ID, categories, payment methods), Get Summary, Get Categories, Get Payment Methods |
 | Profile | Get, Get Billing History, Get Billing Status, Get Usage, Update Timezone, Update Notifications |
 | Security | Get Devices, Get Connected Apps (read only) |

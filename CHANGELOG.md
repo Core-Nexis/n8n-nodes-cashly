@@ -3,6 +3,15 @@
 All notable changes to `@corenexis/n8n-nodes-cashly` are listed here. Versions follow
 [semantic versioning](https://semver.org).
 
+## 0.5.0 - 2026-12-25
+
+- New **Wealth** resource for savings, investments and insurance: Get Many, Get, Get Totals and Get History; Create,
+  Update and Delete; Add Money, Take Out, Record Income, Update Value, Renew, Close, Reopen, Skip Due Date and Undo
+  Event; Find Coins. Deposits, recurring deposits, metals and crypto come with their value worked out by Cashly. Part of
+  the paid plans; `403 wealth_limit_reached` when the plan has no room for another entry.
+- A payment method on a Wealth operation also records the transaction on that account. Without one only the entry
+  changes.
+
 ## 0.4.0 - 2026-12-07
 
 - **Lend and Borrow**: new Update Entry and Delete Entry operations. Correct the amount, date and time, or note of one

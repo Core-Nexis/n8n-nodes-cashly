@@ -1,7 +1,7 @@
 {
 	"name": "@corenexis/n8n-nodes-cashly",
-	"version": "0.4.0",
-	"description": "n8n community node for Cashly, the expense, EMI and debt tracker by Corenexis: transactions, transfers, budgets and month comparison, lend and borrow, accounts, EMIs, subscriptions, upcoming bills, insights and webhooks, with an instant trigger.",
+	"version": "0.5.0",
+	"description": "n8n community node for Cashly, the expense, EMI and debt tracker by Corenexis: transactions, transfers, budgets and month comparison, lend and borrow, accounts, EMIs, subscriptions, upcoming bills, savings, investments and insurance, insights and webhooks, with an instant trigger.",
 	"license": "MIT",
 	"homepage": "https://github.com/Core-Nexis/n8n-nodes-cashly#readme",
 	"keywords": [
@@ -12,6 +12,7 @@
 		"expense tracker",
 		"personal finance",
 		"budget",
+		"investments",
 		"webhooks",
 		"emi",
 		"debt tracker"

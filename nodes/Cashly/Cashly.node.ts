@@ -10,6 +10,7 @@ import { securityDescription } from './resources/security';
 import { subscriptionDescription } from './resources/subscription';
 import { transactionDescription } from './resources/transaction';
 import { transferDescription } from './resources/transfer';
+import { wealthDescription } from './resources/wealth';
 import { webhookDescription } from './resources/webhook';
 import { getBanks, getCategories, getFromAccounts, getPaymentAccounts, getToAccounts } from './shared/loadOptions';
 import { CASHLY_BASE_URL, CASHLY_USER_AGENT } from './shared/transport';
@@ -23,7 +24,7 @@ export class Cashly implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Track expenses, income, transfers, budgets, lend and borrow, accounts, EMIs, subscriptions and bills in Cashly',
+			'Track expenses, income, transfers, budgets, lend and borrow, accounts, EMIs, subscriptions, bills, savings, investments and insurance in Cashly',
 		defaults: {
 			name: 'Cashly',
 		},
@@ -81,6 +82,7 @@ export class Cashly implements INodeType {
 					{ name: 'Transfer', value: 'transfer', description: 'Money moved between your own accounts' },
 					{ name: 'Upcoming Bill', value: 'upcomingBill' },
 					{ name: 'Wallet', value: 'wallet' },
+					{ name: 'Wealth', value: 'wealth', description: 'Savings, investments and insurance' },
 					{ name: 'Webhook', value: 'webhook', description: 'Endpoints Cashly notifies when data changes' },
 				],
 				default: 'transaction',
@@ -93,6 +95,7 @@ export class Cashly implements INodeType {
 			...subscriptionDescription,
 			...billDescription,
 			...budgetDescription,
+			...wealthDescription,
 			...insightDescription,
 			...profileDescription,
 			...securityDescription,
